@@ -124,7 +124,7 @@ mod tests {
         test_config.memory = 1024;
         assert_eq!(test_config.calculate_heap(), 768);
         test_config.memory = 4096;
-        assert_eq!(test_config.calculate_heap(), 3073);
+        assert_eq!(test_config.calculate_heap(), 3072);
         test_config.memory = 8192;
         assert_eq!(test_config.calculate_heap(), 6144);
     }

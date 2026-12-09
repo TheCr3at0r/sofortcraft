@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+    
+permissions:
+  contents: read
+  
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v7
+
+      - name: get rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: rust cache
+        uses: Swatinem/rust-cache@v2
+
+      - name: check formatting
+        run: cargo fmt --all -- --check
+      - name: check clippy
+        run: cargo clippy --all-targets -- -D warnings
+      
+      - name: tests
+        run: cargo test
